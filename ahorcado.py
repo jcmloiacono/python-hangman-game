@@ -1,40 +1,39 @@
-import time
+"""Juego sencillo del ahorcado para la consola."""
 
-nombre=input("¿Cual es tu Nombre: ")
-print ("Hola " +nombre, " Vamos a Jugar el Ahorcado")
-print (" ")
 
-time.sleep(1)
-print ("Comienza a adivinar")
-time.sleep(0.5)
+def jugar():
+    nombre = input("¿Cuál es tu nombre? ").strip() or "jugador"
+    print(f"Hola, {nombre}. Vamos a jugar al ahorcado.")
 
-palabra="venezuela"
+    palabra = "venezuela"
+    letras_usadas = set()
+    vidas = 5
 
-tupalabra=""
-vidas=5
+    while vidas > 0:
+        visible = "".join(letra if letra in letras_usadas else "*" for letra in palabra)
+        print(f"\nPalabra: {visible}")
+        if "*" not in visible:
+            print("¡Felicidades, has ganado!")
+            return
 
-while vidas>0:
+        letra = input("Introduce una letra: ").strip().lower()
+        if len(letra) != 1 or not letra.isalpha():
+            print("Introduce una sola letra.")
+            continue
+        if letra in letras_usadas:
+            print("Ya has probado esa letra.")
+            continue
 
-    fallas=0
-    for letra in palabra:
-        if letra in tupalabra:
-            print(letra, end="")
-        else:
-            print("*",end="")
-            fallas+=1
-    if fallas==0:
-        print(" Felicidades has Ganado")
-        break
+        letras_usadas.add(letra)
+        if letra not in palabra:
+            vidas -= 1
+            print(f"Esa letra no está en la palabra. Te quedan {vidas} vidas.")
 
-    tuletra=input("Intruduce una Letra: ")
-    tupalabra+=tuletra
+    print(f"Has perdido. La palabra era: {palabra}")
 
-    if tuletra not in palabra:
-        vidas-=1
-        print("Esta letra no esta en la Palabra")
-        print("Te Quedan ", + vidas, " Vidas")
-    if vidas==0:
-        print("Has Perdido, la Palabra era: " +palabra)
-    else:
-        print("Proxima Letra")
 
+if __name__ == "__main__":
+    try:
+        jugar()
+    except EOFError:
+        print("\nPartida terminada.")
